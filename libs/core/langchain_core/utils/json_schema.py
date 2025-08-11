@@ -33,7 +33,7 @@ def _retrieve_ref(path: str, schema: dict) -> dict:
         else:
             msg = f"Reference '{path}' not found."
             raise KeyError(msg)
-    return deepcopy(out)
+    return out
 
 
 def _dereference_refs_helper(
