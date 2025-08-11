@@ -65,6 +65,11 @@ def _dereference_refs_helper(
         # grab + copy the target
         target = deepcopy(_retrieve_ref(ref_path, full_schema))
 
+        # replace target's special keys with the values from the parent's object
+        out = obj.copy()
+        del out["$ref"]
+        target.update(out)
+
         # deep inlining: recurse into everything
         result = _dereference_refs_helper(
             target, full_schema, processed_refs, skip_keys, shallow_refs
